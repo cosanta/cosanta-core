@@ -7,8 +7,8 @@ make deploy
 ```
 
 The archive is named `cosantacore-<version>-<arch>-apple-darwin.zip` using the
-configured version and target architecture. Cosanta Core v24.0.1 for Apple
-Silicon produces `cosantacore-24.0.1-arm64-apple-darwin.zip`.
+configured version and target architecture. Cosanta Core v24.0.3 for Apple
+Silicon produces `cosantacore-24.0.3-arm64-apple-darwin.zip`.
 
 ## SDK Extraction
 
