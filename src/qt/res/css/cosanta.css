@@ -489,7 +489,7 @@ QTableView::item {
 }
 
 QTableView::item:selected {
-    background-color: #73101d;
+    background-color: #951525;
     color: #f7f4f6;
 }
 
@@ -565,7 +565,7 @@ QDialog#CoinControlDialog .CoinControlTreeWidget#treeWidget::item:selected,
 QDialog#CoinControlDialog .CoinControlTreeWidget#treeWidget::item:checked,
 QDialog#CoinControlDialog .CoinControlTreeWidget#treeWidget::branch:selected,
 QDialog#CoinControlDialog .CoinControlTreeWidget#treeWidget::branch:checked  {
-    background-color: #73101d;
+    background-color: #951525;
     color: #f7f4f6;
 }
 
