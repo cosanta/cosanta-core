@@ -71,6 +71,10 @@ namespace BCLog {
         SCAN        = (1 << 28),
         PRIVBROADCAST = (1 << 30),
 
+        //Start Cosanta
+        STAKING  = ((uint64_t)1 << 31),
+        //End Cosanta
+
         //Start Dash
         CHAINLOCKS  = ((uint64_t)1 << 32),
         GOBJECT     = ((uint64_t)1 << 33),
