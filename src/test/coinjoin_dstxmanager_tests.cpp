@@ -223,7 +223,7 @@ struct DSTXRelaySetup : public TestChainSetup {
     DSTXRelaySetup() :
         TestChainSetup(/*num_blocks=*/107, CBaseChainParams::REGTEST, {"-dip3params=109:500"})
     {
-        utxos = BuildSimpleUtxoMap(m_coinbase_txns);
+        utxos = FundMasternodeTestChain(*this);
         MineBlock({});
 
         CKey owner_key;

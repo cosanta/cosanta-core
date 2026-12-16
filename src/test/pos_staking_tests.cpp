@@ -59,6 +59,7 @@
 #include <test/util/logging.h>
 #include <test/util/random.h>
 #include <test/util/setup_common.h>
+#include <test/util/txmempool.h>
 #include <timedata.h>
 #include <txmempool.h>
 #include <uint256.h>
@@ -776,7 +777,15 @@ BOOST_AUTO_TEST_CASE(pos_instantsend_excludes_coinstake_from_processing)
     // Observe dispatch to input signing through its existing diagnostic. No
     // quorum is needed to attempt signing; this test does not claim recovery
     // of an actual quorum signature.
+    auto& mempool = *Assert(m_node.mempool);
     const auto attempts_signing = [&](const CTransaction& tx, bool retroactive) {
+        {
+            LOCK2(cs_main, mempool.cs);
+            // Give each candidate a fee-paying entry so the signer must decide
+            // whether to exclude it even on the non-retroactive path.
+            mempool.addUnchecked(TestMemPoolEntryHelper{}.Fee(1'000).FromTx(MakeTransactionRef(tx)),
+                                 /*validFeeEstimate=*/false);
+        }
         bool attempted{false};
         {
             DebugLogHelper log{strprintf("TrySignInputLocks -- txid=%s: trying to vote on input", tx.GetHash().ToString()),
@@ -786,6 +795,7 @@ BOOST_AUTO_TEST_CASE(pos_instantsend_excludes_coinstake_from_processing)
                                }};
             signer.ProcessTx(tx, retroactive, params);
         }
+        WITH_LOCK(mempool.cs, mempool.removeRecursive(tx, MemPoolRemovalReason::MANUAL));
         return attempted;
     };
 
